@@ -11,7 +11,7 @@
         <header>
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
                 <a href="#" class="navbar-brand">Image Gallery Plus</a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" id="menuToggleBtn" type="button" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -26,13 +26,13 @@
         </header>
 
         <main>
-            <!-- Carousel with working indicators and prev/next arrows -->
-            <div id="carouselImg" class="carousel slide carouselImg" data-ride="carousel">
+            <!-- Carousel -->
+            <div id="carouselImg" class="carousel slide carouselImg">
                 <ol class="carousel-indicators">
-                    <li data-target="#carouselImg" data-slide-to="0" class="active"></li>
-                    <li data-target="#carouselImg" data-slide-to="1"></li>
-                    <li data-target="#carouselImg" data-slide-to="2"></li>
-                    <li data-target="#carouselImg" data-slide-to="3"></li>
+                    <li data-slide-to="0" class="active" style="cursor:pointer;"></li>
+                    <li data-slide-to="1" style="cursor:pointer;"></li>
+                    <li data-slide-to="2" style="cursor:pointer;"></li>
+                    <li data-slide-to="3" style="cursor:pointer;"></li>
                 </ol>
 
                 <div class="carousel-inner">
@@ -66,47 +66,47 @@
                     </div>
                 </div>
 
-                <a class="carousel-control-prev" href="#carouselImg" role="button" data-slide="prev">
+                <a class="carousel-control-prev" id="prevSlideBtn" href="#carouselImg" role="button">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="sr-only">Previous</span>
                 </a>
-                <a class="carousel-control-next" href="#carouselImg" role="button" data-slide="next">
+                <a class="carousel-control-next" id="nextSlideBtn" href="#carouselImg" role="button">
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="sr-only">Next</span>
                 </a>
             </div>
 
-            <!-- Team Circle Row with working View Details modals -->
+            <!-- Team Circle Row -->
             <div class="container team" id="teamSection">
                 <div class="row">
                     <div class="col-lg-4">
                         <img src="Images/thandi.jpg" class="img-thumbnail rounded-circle" width="160" alt="Thandi Khumalo"/>
                         <h2>Thandi Khumalo</h2>
                         <p>Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
-                        <p><button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#thandiModal">View details</button></p>
+                        <p><button type="button" class="btn btn-secondary view-details-btn" data-modal="thandiModal">View details</button></p>
                     </div>
                     <div class="col-lg-4">
                         <img src="Images/john.jpg" class="img-thumbnail rounded-circle" width="160" alt="John Smith"/>
                         <h2>John Smith</h2>
                         <p>Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet.</p>
-                        <p><button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#johnModal">View details</button></p>
+                        <p><button type="button" class="btn btn-secondary view-details-btn" data-modal="johnModal">View details</button></p>
                     </div>
                     <div class="col-lg-4">
                         <img src="Images/sally.jpg" class="img-thumbnail rounded-circle" width="160" alt="Sally Robins"/>
                         <h2>Sally Robins</h2>
                         <p>Donec sed odio dui. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vestibulum id ligula porta felis euismod semper.</p>
-                        <p><button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#sallyModal">View details</button></p>
+                        <p><button type="button" class="btn btn-secondary view-details-btn" data-modal="sallyModal">View details</button></p>
                     </div>
                 </div>
             </div>
 
             <!-- Modals for View Details -->
-            <div class="modal fade" id="thandiModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal" id="thandiModal" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.6);">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Thandi Khumalo — Lead Photographer</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close close-modal-btn" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -115,18 +115,18 @@
                             <p>Thandi specializes in landscape and nature photography, capturing forests, botanical gardens, and seasonal scenery across South Africa.</p>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-secondary close-modal-btn">Close</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="modal fade" id="johnModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal" id="johnModal" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.6);">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">John Smith — Creative Director</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close close-modal-btn" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -135,18 +135,18 @@
                             <p>John curates our architectural and travel collections, focusing on minimalist composition and natural lighting.</p>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-secondary close-modal-btn">Close</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="modal fade" id="sallyModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal" id="sallyModal" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.6);">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Sally Robins — Portrait & Editorial Artist</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close close-modal-btn" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -155,7 +155,7 @@
                             <p>Sally leads portrait and lifestyle storytelling for Image Gallery Plus, bringing authentic emotion to every frame.</p>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-secondary close-modal-btn">Close</button>
                         </div>
                     </div>
                 </div>
@@ -209,7 +209,80 @@
             </footer>
         </main>
 
-        <script src="https://jquery.com"></script>
-        <script src="js/bootstrap.bundle.min.js"></script>
+        <script>
+            // 1. Mobile Menu Bar Toggle (On and Off)
+            const menuBtn = document.getElementById("menuToggleBtn");
+            const navbarMenu = document.getElementById("navbar");
+            menuBtn.addEventListener("click", function () {
+                navbarMenu.classList.toggle("show");
+                const isOpen = navbarMenu.classList.contains("show");
+                menuBtn.setAttribute("aria-expanded", isOpen);
+            });
+
+            // 2. Carousel Slide Controls (Indicator Bars, Arrows, and Auto-Slide)
+            const slides = document.querySelectorAll("#carouselImg .carousel-item");
+            const indicators = document.querySelectorAll("#carouselImg .carousel-indicators li");
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                if (index < 0) index = slides.length - 1;
+                if (index >= slides.length) index = 0;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("active", i === index);
+                });
+                indicators.forEach((dot, i) => {
+                    dot.classList.toggle("active", i === index);
+                });
+                currentSlide = index;
+            }
+
+            indicators.forEach((dot) => {
+                dot.addEventListener("click", function () {
+                    const slideIndex = parseInt(this.getAttribute("data-slide-to"), 10);
+                    showSlide(slideIndex);
+                });
+            });
+
+            document.getElementById("prevSlideBtn").addEventListener("click", function (e) {
+                e.preventDefault();
+                showSlide(currentSlide - 1);
+            });
+
+            document.getElementById("nextSlideBtn").addEventListener("click", function (e) {
+                e.preventDefault();
+                showSlide(currentSlide + 1);
+            });
+
+            setInterval(function () {
+                showSlide(currentSlide + 1);
+            }, 5000);
+
+            // 3. View Details Buttons & Modals
+            document.querySelectorAll(".view-details-btn").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    const modalId = this.getAttribute("data-modal");
+                    const modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = "block";
+                    }
+                });
+            });
+
+            document.querySelectorAll(".close-modal-btn").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    const modal = this.closest(".modal");
+                    if (modal) {
+                        modal.style.display = "none";
+                    }
+                });
+            });
+
+            window.addEventListener("click", function (e) {
+                if (e.target.classList.contains("modal")) {
+                    e.target.style.display = "none";
+                }
+            });
+        </script>
     </body>
 </html>
